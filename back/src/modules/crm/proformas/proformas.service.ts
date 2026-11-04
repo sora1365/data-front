@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
+import { filasDe } from '../../../common/db/filas';
 import { diaLocal } from '../agenda/agenda.reglas';
 import { CorreoConector } from '../campanias/correo.conector';
 import { CrmService } from '../crm.service';
@@ -295,10 +296,10 @@ export class ProformasService {
     // La primera vez que se abre queda registrado. Saber si la miró es la
     // diferencia entre «no contesta» y «no le llegó».
     if (!filas[0].vista_en && filas[0].estado === 'enviada') {
-      const marcadas = await this.dataSource.query(
+      const marcadas = filasDe(await this.dataSource.query(
         `UPDATE crm.proforma SET vista_en = now() WHERE id = $1 AND vista_en IS NULL RETURNING id`,
         [filas[0].id],
-      );
+      ));
       if (marcadas.length) await this.anotar(Number(filas[0].id), 'vista', null, 'cliente');
     }
 

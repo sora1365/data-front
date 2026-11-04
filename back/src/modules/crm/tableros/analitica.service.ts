@@ -12,6 +12,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DataSource } from 'typeorm';
+import { filasDe } from '../../../common/db/filas';
 import { diaLocal } from '../agenda/agenda.reglas';
 import { CorreoConector } from '../campanias/correo.conector';
 import { ProformasService } from '../proformas/proformas.service';
@@ -618,10 +619,10 @@ export class AnaliticaService implements OnModuleInit, OnModuleDestroy {
         );
       }
     }
-    const filas = await this.dataSource.query(
+    const filas = filasDe(await this.dataSource.query(
       `UPDATE crm.comercial SET supervisor = $2 WHERE usuario = $1 RETURNING usuario, supervisor`,
       [usuario, supervisor || null],
-    );
+    ));
     if (!filas[0]) throw new NotFoundException(`No existe el comercial ${usuario}.`);
     return filas[0];
   }
@@ -913,7 +914,7 @@ export class AnaliticaService implements OnModuleInit, OnModuleDestroy {
 
     const params = [nombre, JSON.stringify(definicion), frecuencia, destinatarios, usuario];
     const proximo = frecuencia ? this.sqlProximoEnvio('$3') : 'NULL';
-    const filas = datos.id
+    const filas = filasDe(datos.id
       ? await this.dataSource.query(
           `UPDATE crm.reporte
               SET nombre = $1, definicion = $2::jsonb, frecuencia = $3, destinatarios = $4,
@@ -927,13 +928,15 @@ export class AnaliticaService implements OnModuleInit, OnModuleDestroy {
            VALUES ($1, $2::jsonb, $3, $4, $5, ${proximo})
            RETURNING *`,
           params,
-        );
+        ));
     if (!filas[0]) throw new NotFoundException(`No existe el reporte ${datos.id}.`);
     return filas[0];
   }
 
   async borrarReporte(id: number) {
-    const filas = await this.dataSource.query(`DELETE FROM crm.reporte WHERE id = $1 RETURNING id`, [id]);
+    const filas = filasDe(
+      await this.dataSource.query(`DELETE FROM crm.reporte WHERE id = $1 RETURNING id`, [id]),
+    );
     if (!filas[0]) throw new NotFoundException(`No existe el reporte ${id}.`);
     return { borrado: id };
   }
@@ -1009,11 +1012,11 @@ export class AnaliticaService implements OnModuleInit, OnModuleDestroy {
    * y no salen dos correos iguales.
    */
   async enviarProgramados() {
-    const tocan = await this.dataSource.query(
+    const tocan = filasDe(await this.dataSource.query(
       `UPDATE crm.reporte SET proximo_envio = ${this.sqlProximoEnvio('frecuencia')}
         WHERE frecuencia IS NOT NULL AND proximo_envio <= now()
        RETURNING *`,
-    );
+    ));
     for (const reporte of tocan) {
       try {
         await this.enviarReporte(reporte);
