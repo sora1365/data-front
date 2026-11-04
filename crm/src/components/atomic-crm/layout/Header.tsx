@@ -12,6 +12,7 @@ import { DuplicadosPage } from "../duplicados/DuplicadosPage";
 import { ExportacionPage } from "../exportacion/ExportacionPage";
 import { ChangelogPage } from "../misc/ChangelogPage";
 import { GlobalSearchButton } from "../search/GlobalSearchButton";
+import { Avisos } from "../automatizaciones/Avisos";
 
 const Header = () => {
   const { darkModeLogo, lightModeLogo, title } = useConfigurationContext();
@@ -148,9 +149,15 @@ const Header = () => {
                     to="/tableros"
                     isActive={currentPath === "/tableros"}
                   />
+                  <NavigationTab
+                    label="Automatizaciones"
+                    to="/automatizaciones"
+                    isActive={currentPath === "/automatizaciones"}
+                  />
                 </nav>
               </div>
               <div className="flex items-center">
+                <Avisos />
                 <GlobalSearchButton />
                 <ThemeModeToggle />
                 <RefreshButton />

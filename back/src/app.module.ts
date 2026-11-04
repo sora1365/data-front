@@ -24,6 +24,7 @@ import { TicketsModule } from './modules/crm/tickets/tickets.module';
 import { IaModule } from './modules/crm/ia/ia.module';
 import { DuplicadosModule } from './modules/crm/duplicados/duplicados.module';
 import { ExportacionModule } from './modules/crm/exportacion/exportacion.module';
+import { AutomatizacionesModule } from './modules/crm/automatizaciones/automatizaciones.module';
 import { databaseSslConfig } from './database/database-ssl';
 
 @Module({
@@ -72,6 +73,7 @@ import { databaseSslConfig } from './database/database-ssl';
     IaModule,
     DuplicadosModule,
     ExportacionModule,
+    AutomatizacionesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

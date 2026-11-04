@@ -51,6 +51,6 @@ import { ComisionesService } from './tableros/comisiones.service';
     ListasService,
     GuionesService,
   ],
-  exports: [CrmService],
+  exports: [CrmService, SeguimientoService],
 })
 export class CrmModule {}

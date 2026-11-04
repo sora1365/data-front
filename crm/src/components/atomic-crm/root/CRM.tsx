@@ -67,6 +67,7 @@ import { PautaPage } from "../pauta/PautaPage";
 import { TablerosPage } from "../tableros/TablerosPage";
 import { PreciosPage } from "../precios/PreciosPage";
 import { PropuestasPage } from "../propuestas/PropuestasPage";
+import { AutomatizacionesPage } from "../automatizaciones/AutomatizacionesPage";
 import { PostventaPage } from "../postventa/PostventaPage";
 import { TicketsPage } from "../tickets/TicketsPage";
 import { DuplicadosPage } from "../duplicados/DuplicadosPage";
@@ -290,6 +291,7 @@ const DesktopAdmin = (
         <Route path={SeguimientoPage.path} element={<SeguimientoPage />} />
         <Route path={PreciosPage.path} element={<PreciosPage />} />
         <Route path={PropuestasPage.path} element={<PropuestasPage />} />
+        <Route path={AutomatizacionesPage.path} element={<AutomatizacionesPage />} />
         <Route path={PostventaPage.path} element={<PostventaPage />} />
         <Route path={TicketsPage.path} element={<TicketsPage />} />
         <Route path={DuplicadosPage.path} element={<DuplicadosPage />} />
