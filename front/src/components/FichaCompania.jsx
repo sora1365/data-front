@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { RepresentantesSRI } from './RepresentantesSRI'
 import { Link } from 'react-router-dom'
 import { productosPara } from '../services/segmentos.service'
 import './FichaCompania.css'
@@ -84,6 +85,13 @@ export default function FichaCompania({ expediente, onCerrar, cargar }) {
               <Dato k="Representante legal" v={texto(c.representante)} destacado />
               <Dato k="Cargo" v={texto(c.cargo)} destacado />
               <Dato k="Teléfono" v={texto(c.telefono)} mono destacado />
+            </Bloque>
+
+            <Bloque titulo="Representantes legales" fuente="SRI">
+              <RepresentantesSRI lista={c.representantesLegales} />
+              {c.representantesConsultadoEn && (
+                <Dato k="Última consulta" v={new Date(c.representantesConsultadoEn).toLocaleString('es-EC')} ancho />
+              )}
             </Bloque>
 
             <Bloque titulo="Domicilio" fuente="Superintendencia de Compañías">

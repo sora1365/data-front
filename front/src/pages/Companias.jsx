@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Building2, LoaderCircle, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
 import { listarCompanias, obtenerFacetas, obtenerFicha } from '../services/companias.service'
 import BotonRastrear from '../components/BotonRastrear'
+import { PanelRepresentantes, RepresentantesSRI } from '../components/RepresentantesSRI'
 import FichaCompania from '../components/FichaCompania'
 import SelectorCiiu from '../components/SelectorCiiu'
 import { MarcasCatastro, SelectorCatastro } from '../components/Catastros'
@@ -62,6 +63,10 @@ export default function Companias() {
     return () => clearTimeout(timer.current)
   }, [filtros, cargar])
 
+  const refrescar = useCallback(() => {
+    cargar(cursores[pagina], filtros)
+  }, [cargar, cursores, pagina, filtros])
+
   const siguiente = () => {
     const ultimo = datos[datos.length - 1]
     if (!ultimo) return
@@ -96,6 +101,8 @@ export default function Companias() {
           {textoResultados}
         </Badge>
       </header>
+
+      <PanelRepresentantes alFinalizar={refrescar} />
 
       <Card className="companias-filtros-card">
         <CardHeader className="companias-card-header">
@@ -191,11 +198,13 @@ export default function Companias() {
             <table>
               <caption className="sr-only">Resultados del directorio de compañías, página {pagina + 1}</caption>
               <thead><tr>
-                <th scope="col">Expediente</th><th scope="col">RUC</th><th scope="col">Nombre</th><th scope="col">Situación</th><th scope="col">SRI</th><th scope="col">Representante legal</th><th scope="col">Cargo</th><th scope="col">Teléfono</th><th scope="col">Tipo</th><th scope="col">Provincia</th><th scope="col">Cantón</th><th scope="col">Parroquia</th><th scope="col" className="der">Capital</th><th scope="col">Constitución</th><th scope="col" className="der">Locales</th><th scope="col">Catastros</th><th scope="col">Actividad económica</th><th scope="col"><span className="sr-only">Acciones</span></th>
+                <th scope="col">Expediente</th><th scope="col">RUC</th><th scope="col">Nombre</th><th scope="col">Representantes legales SRI</th><th scope="col">Situación</th><th scope="col">SRI</th><th scope="col">Representante legal (Supercias)</th><th scope="col">Cargo</th><th scope="col">Teléfono</th><th scope="col">Tipo</th><th scope="col">Provincia</th><th scope="col">Cantón</th><th scope="col">Parroquia</th><th scope="col" className="der">Capital</th><th scope="col">Constitución</th><th scope="col" className="der">Locales</th><th scope="col">Catastros</th><th scope="col">Actividad económica</th><th scope="col"><span className="sr-only">Acciones</span></th>
               </tr></thead>
               <tbody>
                 {datos.map(c => <tr key={c.expediente}>
-                  <td className="mono expediente">{c.expediente}</td><td className="mono">{c.ruc ?? '—'}</td><td className="nombre-compania">{c.nombre}</td><td>{c.situacionLegal ?? '—'}</td>
+                  <td className="mono expediente">{c.expediente}</td><td className="mono">{c.ruc ?? '—'}</td><td className="nombre-compania">{c.nombre}</td>
+                  <td><RepresentantesSRI lista={c.representantesLegales} compacto /></td>
+                  <td>{c.situacionLegal ?? '—'}</td>
                   <td>{c.sriEstadoContribuyente ? <Badge variant="outline" className={`estado ${String(c.sriEstadoContribuyente).toLowerCase()}`}>{c.sriEstadoContribuyente}</Badge> : '—'}</td>
                   <td>{c.representante ?? '—'}</td><td>{c.cargo ?? '—'}</td><td className="mono">{c.telefono ?? '—'}</td><td>{c.tipo ?? '—'}</td><td>{c.provincia ?? '—'}</td><td>{c.canton ?? '—'}</td><td>{c.sriParroquia ?? '—'}</td>
                   <td className="der mono">{c.capitalSuscrito === null ? '—' : c.capitalSuscrito.toLocaleString('es-EC', { minimumFractionDigits: 2 })}</td><td>{c.fechaConstitucion ?? '—'}</td><td className="der mono">{c.sriNumEstablecimientos ?? '—'}</td>

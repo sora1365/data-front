@@ -58,6 +58,16 @@ export class Compania {
   @Column({ type: 'text', nullable: true })
   representante: string | null;
 
+  @Column({ type: 'jsonb', name: 'representantes_legales', nullable: true })
+  representantesLegales: { identificacion: string; nombre: string }[] | null;
+
+  @Column({
+    type: 'timestamptz',
+    name: 'representantes_consultado_en',
+    nullable: true,
+  })
+  representantesConsultadoEn: Date | null;
+
   @Column({ type: 'text', nullable: true })
   cargo: string | null;
 
